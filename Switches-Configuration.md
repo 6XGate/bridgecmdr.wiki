@@ -1,33 +1,7 @@
-The `switches` sections of the configuration files contains key-value-pairs that identify the switches and monitor to be controlled.  Each key is used to identify the switch or monitor when defining input and output ties for a device in the [`devices`](./Devices-Configuration) section.
+The equipment by which you route your audio and video signals through your setup and the final output devices, which is usually a monitor, can be configured in the _Switches_ section of the settings.
 
 For more information on supported switches and monitors, see [Switches and Monitors](./Switches-and-Monitors)
 
-An example of this section for an Extron Crosspoint RGBHVA matrix switch and a Sony BVM D-series monitor could be:
-
-```js
-{
-  "switches": {
-    "bvm": {
-      "title": "Sony BVM-D24E1WU",
-      "driver": "sony-bvm-d",
-      "config": {
-        "tty": "ttyUSB0"
-      }
-    },
-    "extron": {
-      "title": "Extron Crosspoint Plus 128HVA with DSVP",
-      "driver": "extron",
-      "config": {
-        "maxInputs": 12,
-        "maxOutputs": 8,
-        "tty": "ttyUSB1"
-      }
-    }
-  },
-  // ...
-}
-```
-
 # Basics
 
-Each entry must have a `driver` and `config` property which identifies the driver for the switch or monitor and configuration data to talk with the it.  A `title` is optionally available to give the switch or monitor a friendlier name.
+For each switch, you must define a title, select a driver, and select the Port or IP/Host by which to connect to the device. When selecting a Port, you will be presented with a list of detected serial ports. For the IP/Host, you will need to manually enter the IP address or hostname of the switch or monitor.
